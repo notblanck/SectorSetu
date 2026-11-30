@@ -18,8 +18,11 @@ def main():
         copyfile(ROOT / "site" / filename, dist / filename)
 
     source = DATA / "initiatives.json"
+    output = dist / "data" / "initiatives.json"
     if args.include_text:
-        copyfile(source, dist / "data" / "initiatives.json")
+        copyfile(source, output)
+    elif not source.exists():
+        copyfile(DATA / "public-index.json", output)
     else:
         # The public index retains identifying facts and links to the original text.
         rows = json.loads(source.read_text(encoding="utf-8"))
@@ -27,7 +30,7 @@ def main():
             row["summary"] = ""
             row["full_description"] = ""
         catalog = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
-        atomic_write(dist / "data" / "initiatives.json", catalog)
+        atomic_write(output, catalog)
     print("Prepared dist/ with " + ("full text" if args.include_text else "the searchable link index"))
 
 

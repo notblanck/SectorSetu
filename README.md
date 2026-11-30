@@ -91,7 +91,7 @@ On supported Linux distributions, `.venv/bin/python -m playwright install --with
 
 ## Deploy the static site
 
-Generate the deployable folder after the scrape. The default package publishes the searchable index with official detail links. A local full-text copy remains available in `site/index.html`. Use `--include-text` only when you have permission to republish the source text.
+Generate the deployable folder after the scrape. The default package publishes the searchable index with official detail links. The repository ships a public snapshot in `data/public-index.json`. A local full-text copy remains available in `site/index.html`. Use `--include-text` only when you have permission to republish the source text.
 
 ```bash
 python3 scraper/package_site.py
@@ -99,7 +99,7 @@ python3 scraper/package_site.py
 
 Use `py -3 scraper/package_site.py` on Windows. The command writes `dist/index.html`, its assets, and `dist/data/initiatives.json`. It is safe to rebuild `dist/` when the catalog changes.
 
-- **Vercel** · With Node.js installed, run `npx vercel@latest deploy dist --prod` from the project folder. Sign in if prompted, select your Vercel team, and choose a project. Use the **Other** framework preset for this static site and leave build commands empty. [Vercel deploy command](https://vercel.com/docs/cli/deploy)
+- **Vercel** · Import the repository into Vercel to build the checked-in public index. Keep the project root at the repository root. To deploy a fresh local package with Node.js installed, run `npx vercel@latest deploy dist --prod` from the project folder. Sign in if prompted, select your Vercel team, and choose a project. Use the **Other** framework preset for this static site and leave build commands empty. [Vercel deploy command](https://vercel.com/docs/cli/deploy)
 - **Netlify** · Sign in and upload the entire `dist` folder through Netlify Drop. [Netlify Drop](https://app.netlify.com/drop)
 - **GitHub Pages** · Use a publishing branch such as `gh-pages` and upload the contents of `dist/` to that branch with `index.html` at its root. Keep the `data` folder alongside it. In the repository settings, open **Pages**, choose **Deploy from a branch**, and select `gh-pages` and `/ (root)`. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -110,7 +110,8 @@ Use `py -3 scraper/package_site.py` on Windows. The command writes `dist/index.h
 | `scraper/scrape.py` | Downloads public listing pages and details, saves progress, and exports the catalog. |
 | `scraper/check_data.py` | Prints counts and flags empty sectors, duplicate links, and invalid records. |
 | `scraper/package_site.py` | Copies the site and catalog to a host-ready folder. |
-| `data/initiatives.json` | Generated catalog. |
+| `data/initiatives.json` | Generated full-text catalog for local use. |
+| `data/public-index.json` | Published snapshot containing record titles, factual tags, and official links. |
 | `data/checkpoint.sqlite3` | Generated checkpoint database. Keep it to resume an interrupted run. |
 | `data/scrape.log` | Generated progress and error log. |
 | `site/index.html`, `site/styles.css`, `site/app.js` | The static website. |
