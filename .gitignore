@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.vercel/
+dist/
+/data/initiatives.json
+/data/*.sqlite3*
+/data/scrape.log
+/data/*.tmp
+/site/local-catalog.js*

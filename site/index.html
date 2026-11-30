@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find best practices across sectors in the NITI for States catalog.">
+  <title>SectorSetu — Sector Initiatives Finder</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        SectorSetu
+      </a>
+      <p class="site-label">Sector Initiatives Finder</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container">
+    <section id="selection" aria-labelledby="question">
+      <div class="banner">
+        <div class="banner-content">
+          <p class="banner-label">Explore NITI for States</p>
+          <h1 id="question">Which sector do you work in or want to work in?</h1>
+          <p>Find best practices and case studies from across India and beyond.</p>
+        </div>
+      </div>
+
+      <form id="sector-form">
+        <fieldset>
+          <legend>Choose one or more sectors</legend>
+          <div class="sector-grid">
+            <label class="sector"><input type="checkbox" name="sector" value="agriculture" data-label="Agriculture &amp; Allied Services"><span class="sector-content"><span class="sector-icon" aria-hidden="true">♧</span><span>Agriculture &amp; Allied Services</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="education" data-label="Education"><span class="sector-content"><span class="sector-icon" aria-hidden="true">▤</span><span>Education</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="energy" data-label="Energy"><span class="sector-content"><span class="sector-icon" aria-hidden="true">ϟ</span><span>Energy</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="health" data-label="Health &amp; Nutrition"><span class="sector-content"><span class="sector-icon" aria-hidden="true">✚</span><span>Health &amp; Nutrition</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="skilling" data-label="Skilling Livelihoods &amp; Labour Welfare"><span class="sector-content"><span class="sector-icon" aria-hidden="true">◇</span><span>Skilling Livelihoods &amp; Labour Welfare</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="manufacturing" data-label="Manufacturing"><span class="sector-content"><span class="sector-icon" aria-hidden="true">⚙︎</span><span>Manufacturing</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="msme" data-label="MSME"><span class="sector-content"><span class="sector-icon" aria-hidden="true">▦</span><span>MSME</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="tourism" data-label="Tourism"><span class="sector-content"><span class="sector-icon" aria-hidden="true">✦</span><span>Tourism</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="urbanization" data-label="Urbanization"><span class="sector-content"><span class="sector-icon" aria-hidden="true">▥</span><span>Urbanization</span></span></label>
+            <label class="sector"><input type="checkbox" name="sector" value="water" data-label="Water &amp; WASH"><span class="sector-content"><span class="sector-icon" aria-hidden="true">≋</span><span>Water &amp; WASH</span></span></label>
+          </div>
+          <label class="include-multiple">
+            <input type="checkbox" name="sector" value="multiple-sectors" data-label="Multiple Sectors">
+            Include practices filed under Multiple Sectors
+          </label>
+        </fieldset>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Find initiatives</button>
+          <p id="selection-status" class="muted" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" aria-labelledby="results-heading" hidden>
+      <button class="button secondary" id="edit-sectors" type="button">Change sectors</button>
+      <h1 id="results-heading" tabindex="-1">Best practices</h1>
+      <p id="selected-sectors" class="muted"></p>
+      <p id="index-notice" class="muted" hidden>Open the original record on NITI for States for the full description.</p>
+      <div class="filters">
+        <label>Search initiatives
+          <input type="search" id="search" placeholder="Search by title or keyword" autocomplete="off">
+        </label>
+        <label>State or UT
+          <select id="state"><option value="">All states and UTs</option></select>
+        </label>
+        <label>Cross-cutting theme
+          <select id="theme">
+            <option value="">All themes</option>
+            <option>Gender &amp; Social Inclusion</option>
+            <option>Climate</option>
+          </select>
+        </label>
+      </div>
+      <p id="results-status" tabindex="-1" class="muted" role="status"></p>
+      <div id="source-fallback" hidden>
+        <p>Browse these sectors directly on NITI for States or load a local catalog.</p>
+        <ul id="source-sector-links"></ul>
+        <label for="catalog-file">Load initiatives.json</label>
+        <input id="catalog-file" type="file" accept=".json,application/json">
+      </div>
+      <div id="results-list" class="results-grid"></div>
+      <button class="button secondary more" id="load-more" type="button" hidden>Load more initiatives</button>
+    </section>
+    <noscript><p>Enable JavaScript to select sectors and filter initiatives.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="updated" class="updated">Last updated unavailable</p>
+      <p>Source: NITI for States, NITI Aayog, Government of India (<a href="https://www.nitiforstates.gov.in/">nitiforstates.gov.in</a>). Content reproduced unaltered. This is an unofficial project, not affiliated with NITI Aayog.</p>
+      <p id="source-disclaimer" tabindex="-1"><strong>Source disclaimer.</strong> “All rights reserved with NITI Aayog.” The portal draws material from government and multilateral sources. NITI Aayog does not control accessibility at the original sources. Users rely on the published material and its translations at their own risk. <a href="https://www.nitiforstates.gov.in/#footer-sub-update">Read the Legal and Content Disclaimers on NITI for States</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
