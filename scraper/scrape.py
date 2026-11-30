@@ -133,7 +133,7 @@ class CatalogClient:
         except HTTPError as error:
             if error.code != 500 or endpoint != "/bestpractices_detailedcases":
                 raise
-            # Some case records contain UTF-8 bytes that the source cannot serialize as JSON.
+            # Some case records contain byte strings the source cannot serialize as JSON.
             logging.info("Trying CSV for %s detail records after the source returned HTTP 500", len(ids))
             csv_params = params + [("_format", "csv")]
             raw_csv = self.read(endpoint + "?" + urlencode(csv_params), retries=retries)
@@ -147,14 +147,20 @@ class CatalogClient:
 
 
 def decode_source_text(value):
-    """Decode any UTF-8 bytes represented as a literal by the CSV exporter."""
+    """Decode source text represented as a byte-string literal by the CSV exporter."""
     if not isinstance(value, str) or not value.startswith(("b'", 'b"')):
         return value
     try:
         decoded = literal_eval(value)
     except (SyntaxError, ValueError):
         return value
-    return decoded.decode("utf-8") if isinstance(decoded, bytes) else value
+    if not isinstance(decoded, bytes):
+        return value
+    try:
+        return decoded.decode("utf-8")
+    except UnicodeDecodeError:
+        # Older source records use Windows-1252 punctuation.
+        return decoded.decode("cp1252")
 
 
 def open_checkpoint():

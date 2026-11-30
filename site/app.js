@@ -138,8 +138,9 @@ function appendResults(moveFocus = false) {
   resultList.append(...cards);
   shown += batch.length;
   loadMore.hidden = shown >= matches.length;
+  const label = matches.length === 1 ? "initiative" : "initiatives";
   status.textContent = matches.length
-    ? `Showing ${number.format(shown)} of ${number.format(matches.length)} initiatives`
+    ? `Showing ${number.format(shown)} of ${number.format(matches.length)} ${label}`
     : "No initiatives match these filters.";
   if (moveFocus && cards.length) {
     const heading = cards[0].querySelector("h2");

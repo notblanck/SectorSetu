@@ -2,6 +2,13 @@
 
 SectorSetu is a static finder for best practices from NITI for States. Choose one or more of the ten official sectors, then search their records, filter by state or union territory, and filter by Climate or Gender & Social Inclusion. The picker also offers the portal's Multiple Sectors category. Each card links to its original NITI for States page.
 
+If you are starting from GitHub, install [Git](https://git-scm.com/downloads) and run these commands from the folder where you want the project:
+
+```text
+git clone https://github.com/notblanck/SectorSetu.git
+cd SectorSetu
+```
+
 ## Run on Windows
 
 Install [Python 3.10 or later](https://www.python.org/downloads/). Open a terminal in the `SectorSetu` project folder, which contains this README. The scraper uses Python's standard library and requires no environment variables or extra packages.
@@ -55,6 +62,10 @@ python3 scraper/check_data.py
 You can combine `--refresh` with `--sector agriculture` to update just Agriculture. Run `python3 scraper/scrape.py --help` to see the other sector names accepted by the command. To see ongoing progress or diagnose errors, open `data/scrape.log`.
 
 The scraper compares the number of unique records per sector with the source's reported total. It uses the original CSV fields when the source cannot return a case study as JSON. If the total changes mid-run or a page repeats records, it reports the issue and starts that sector again on the next run. When the site fails to return a detailed case study, SectorSetu keeps the available original text and records the missing detail by ID in the log. Dates and states are shown when available in the retrieved fields. A record can link to a source PDF or video for additional material.
+
+## Run the scraper tests
+
+From the project folder, run `py -3 -m unittest discover -s scraper` on Windows or `python3 -m unittest discover -s scraper` on macOS and Linux. These tests check the source's text encodings without connecting to NITI for States.
 
 ## Playwright setup for browser verification
 
